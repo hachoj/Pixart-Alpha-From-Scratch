@@ -1,0 +1,217 @@
+/* Structural layout only */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500&family=Playfair+Display:wght@600;700&display=swap");
+
+#app {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  max-width: none;
+  width: 100%;
+  padding: 16px 20px 32px;
+  box-sizing: border-box;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+  border: 1px solid rgba(140, 150, 175, 0.20);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+}
+
+.dark .topbar {
+  background: linear-gradient(120deg, rgba(18, 20, 28, 0.82), rgba(18, 20, 28, 0.52));
+  border: 1px solid rgba(80, 90, 120, 0.32);
+}
+
+.topbar__brand {
+  font-family: "Playfair Display", "Times New Roman", serif;
+  font-weight: 700;
+  font-size: clamp(28px, 3.2vw, 40px);
+  letter-spacing: 0.2px;
+  color: #101118;
+}
+
+.dark .topbar__brand {
+  color: #f2f4fb;
+}
+
+.topbar__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+
+.topbar__label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(24, 30, 46, 0.68);
+}
+
+.dark .topbar__label {
+  color: rgba(210, 216, 235, 0.72);
+}
+
+.topbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.topbar__links a {
+  color: #2e5bd8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.topbar__links a:hover {
+  text-decoration: underline;
+}
+
+.dark .topbar__links a {
+  color: #89a7ff;
+}
+
+#main-row {
+  width: 100%;
+  gap: 20px;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+
+#main-row > * {
+  min-width: 0;
+}
+
+#prompt-panel,
+#control-panel {
+  flex: 0 0 clamp(240px, 18vw, 300px) !important;
+  max-width: clamp(240px, 18vw, 300px) !important;
+  min-width: clamp(240px, 18vw, 300px) !important;
+  width: clamp(240px, 18vw, 300px) !important;
+  box-sizing: border-box;
+  min-height: 0;
+}
+
+#output-panel {
+  flex: 1 1 auto !important;
+  min-width: 0;
+  width: auto;
+}
+
+#original-output,
+#reprompted-output {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+#details-card {
+  max-width: 82vh;
+  margin: 10px auto 0;
+  width: 100%;
+}
+
+#reprompted-text,
+#status-text {
+  width: 100%;
+}
+
+#original-output img,
+#reprompted-output img {
+  aspect-ratio: 1 / 1;
+}
+
+#comparison-row {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  display: flex;
+}
+
+#comparison-row .output-gallery img {
+  object-fit: cover;
+}
+
+/* Make the gallery respect the comparison row's aspect ratio (set via CSS/JS). */
+#comparison-row .output-gallery {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+#comparison-row .output-gallery .grid-wrap {
+  height: 100%;
+}
+
+/* Subtle glass on UI panels (keep output center more solid). */
+#app .panel-card:not(.output-card) {
+  background: var(--block-background-fill) !important;
+  border: 1px solid var(--block-border-color) !important;
+  backdrop-filter: blur(22px) saturate(1.35) contrast(1.05);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35) contrast(1.05);
+}
+
+#app .panel-card.output-card {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+#app .panel-card:not(.output-card) input,
+#app .panel-card:not(.output-card) textarea,
+#app .panel-card:not(.output-card) select {
+  background: var(--input-background-fill) !important;
+}
+
+@media (max-width: 900px) {
+  #app {
+    padding: 12px 14px 24px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .topbar__right {
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+  }
+
+  .topbar__links {
+    justify-content: flex-start;
+  }
+
+  #main-row {
+    flex-wrap: wrap;
+  }
+
+  #prompt-panel,
+  #control-panel,
+  #output-panel {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #details-card {
+    max-width: none;
+  }
+
+  #comparison-row {
+    aspect-ratio: auto;
+  }
+}

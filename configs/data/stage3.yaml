@@ -1,0 +1,6 @@
+_target_: data.data.create_dataloader_stage_3
+data_dir: data/stage3/
+num_workers: 2
+batch_size: ${train.batch_size}
+p_short: ${train.p_short}
+seed: ${train.seed}

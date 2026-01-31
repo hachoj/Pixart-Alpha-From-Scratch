@@ -1,0 +1,6 @@
+_target_: data.data.create_dataloader_stage_3
+data_dirs: [data/stage5/synth/, data/stage5/cortex/, data/stage5/journeydb/, data/stage5/journeydb_val/, data/stage5/civ/, data/stage5/mj6/, data/stage5/niji/]
+num_workers: 2
+batch_size: ${train.batch_size}
+p_short: ${train.p_short}
+seed: ${train.seed}

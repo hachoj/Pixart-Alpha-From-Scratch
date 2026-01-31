@@ -1,0 +1,8 @@
+defaults:
+  - data: stage5
+  - model: mmdit
+  - train: stage5
+  - vae: vae
+  - optim: adamw
+  - wandb: stage5
+  - _self_

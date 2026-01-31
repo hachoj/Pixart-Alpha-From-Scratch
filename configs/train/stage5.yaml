@@ -1,0 +1,27 @@
+# --- 125 with 8 gpus here is equivalent to what they did in pixart alpha, but I might need a little more
+total_steps: 125000
+batch_size: 64
+grad_accum: 5
+every_n_steps: 10
+every_n_image: 200
+every_n_checkpoint: 1000
+every_n_ema: 100
+ema_decay: 0.99
+ema_init: 0.90
+ema_warmup: 0
+
+checkpoint_dir: "checkpoints_stage5/"
+checkpoint_init_dir: "checkpoints_stage4/model_40000.pt"
+seed: 42
+lr: 1e-4
+warmup_steps: 1000
+weight_decay: 0.03
+latent_mean: 0.177456
+alpha: 1.75
+cfg_guidance_scale: 4.0
+cfg_prob: 0.1
+
+max_input_length: 320
+p_short: 0.25
+
+is_restore: False

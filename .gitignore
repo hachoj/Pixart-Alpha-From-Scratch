@@ -1,0 +1,156 @@
+### PixArt-Alpha: keep code, ignore artifacts
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.tox/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Notebooks (local exploration)
+notebooks/
+*.ipynb
+.ipynb_checkpoints/
+
+# Non-core directories (do not publish)
+app/api_server.py
+app/generate_stage1.py
+app/generate_stage2.py
+app/generate_stage3.py
+app/generate_stage4.py
+app/gradio_app_full.py
+testing/
+scripts/
+
+# Helper/cluster scripts
+*.sh
+*.slurm
+
+# Experiment outputs / logs
+logs/
+*.log
+runs/
+outputs/
+output/
+hydra_outputs/
+multirun/
+.hydra/
+tb_logs/
+tensorboard_logs/
+wandb/
+.wandb/
+
+# Local app/UI scratch
+.gradio/
+gradio/
+react_app/
+react_app/node_modules/
+resources/
+
+# Old/archived model implementations (not published)
+models_old/
+
+# Local tracking / IDE
+.codex/
+.vscode/
+.idea/
+.cache/
+cache/
+.python-version
+__pypackages__/
+
+# Data (publish minimal: only training dataloader code)
+data/*
+!data/__init__.py
+!data/data.py
+!data/shard_caption_example.py
+
+# Dataset / tabular artifacts (do not publish datasets)
+data/stage*/
+data/datasets/
+data/common/
+data/synth_samples/
+data/temp/
+*.csv
+*.sqlite
+*.db
+*.jsonl
+*.parquet
+*.arrow
+*.tfrecord
+*.tfrecords
+*.webdataset
+
+# Training artifacts / checkpoints (keep source code tracked)
+checkpoints*/
+saved_models/
+outputs/fw*/
+0saved_models/
+0new_model/
+t5gemma/
+
+# Model weights / large binary blobs
+*.npy
+*.npz
+*.ckpt
+*.pth
+*.pt
+*.pkl
+*.pickle
+*.safetensors
+pytorch_model*.bin
+
+# OS / editor junk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.env
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+
+# Archives / compiled binaries
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.exe
+*.out
+*.app
+
+# JAX/XLA cache
+.jax_cache/
+.xla_cache/
+
+# ArrayRecord temporary files
+*.array_record.tmp
+*.array_record.lock
+
+# Personal notes
+development_log.md
+development_log*.md
