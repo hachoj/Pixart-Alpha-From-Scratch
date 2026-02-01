@@ -1,0 +1,5 @@
+entity: your-entity-name
+project: your-project-name
+dir: output/
+name: stage1
+enabled: True

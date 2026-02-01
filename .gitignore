@@ -52,6 +52,7 @@ tb_logs/
 tensorboard_logs/
 wandb/
 .wandb/
+!configs/wandb/
 
 # Local app/UI scratch
 .gradio/

@@ -995,10 +995,15 @@ if __name__ == "__main__":
         default=MODEL_PATH_STAGE5,
         help="Path to Stage 5 model checkpoint.",
     )
+    parser.add_argument(
+        "--share",
+        action="store_true",
+        help="Create a publicly shareable Gradio link (disabled by default).",
+    )
     args = parser.parse_args()
     MODEL_PATH_STAGE5 = args.model_path
     demo.launch(
-        share=True,
+        share=args.share,
         head="",
         theme=THEME,
         css_paths=[CSS_PATH],
